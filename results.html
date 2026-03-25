@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Analysis Results</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h2>Health Analysis Results</h2>
+        
+        <div class="status-card status-{{ summary.risk_level }}">
+            Overall Risk Level: {{ summary.risk_level | upper }}
+        </div>
+        
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 25px; font-size: 0.9em; background: rgba(0,0,0,0.2); padding: 15px; border-radius: 8px;">
+            <div><strong>HR:</strong> {{ data.heart_rate }} bpm</div>
+            <div><strong>BP:</strong> {{ data.systolic_bp }}/{{ data.diastolic_bp }}</div>
+            <div><strong>Temp:</strong> {{ data.temperature }} °C</div>
+            <div><strong>SpO2:</strong> {{ data.spo2 }} %</div>
+        </div>
+
+        {% if summary.is_normal %}
+            <div style="text-align: center; color: #4cc9f0; background: rgba(76, 201, 240, 0.1); padding: 15px; border-radius: 8px; margin-bottom: 25px;">
+                No anomalies detected in the provided health data.
+            </div>
+        {% else %}
+            <h3>Triggered Alerts ({{ summary.triggered_alerts|length }})</h3>
+            <div style="margin-bottom: 25px;">
+                {% for alert in summary.triggered_alerts %}
+                <div class="alert-item {{ alert.severity }}">
+                    <strong>{{ alert.severity|upper }}:</strong> {{ alert.alert }}<br>
+                    <small style="color: #cbd5e1;">Reason: {{ alert.param }} {{ alert.condition }} {{ alert.threshold }}</small>
+                </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <h3>Suggestions</h3>
+        <div class="suggestions">
+            <ul>
+                {% for suggestion in summary.suggestions %}
+                <li>{{ suggestion }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+        
+        <div style="margin-top: 30px; display: flex; gap: 10px;">
+            <a href="/" class="btn btn-secondary" style="flex: 1; text-align: center;">Return Home</a>
+            <a href="/trends" class="btn" style="flex: 1; text-align: center;">View Trends</a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intelligent Health Monitoring System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Intelligent Health Monitoring</h1>
+        <p style="text-align: center; margin-bottom: 30px; color: #cbd5e1;">A Rule-Based Expert System for Early Health Warnings</p>
+        
+        <div class="menu">
+            <a href="/input" class="btn">Enter Health Data</a>
+            <a href="/trends" class="btn btn-secondary">View Health Trends</a>
+            
+            <h3 style="margin-top: 20px; text-align: center; color: #cbd5e1;">Run Sample Test Cases</h3>
+            <div style="display: grid; grid-template-columns: 1fr; gap: 10px;">
+                <a href="/analyze_sample/0" class="btn btn-secondary" style="border-left: 4px solid #4cc9f0;">Patient 1: Normal Adult</a>
+                <a href="/analyze_sample/1" class="btn btn-secondary" style="border-left: 4px solid #f72585;">Patient 2: Fever & Tachycardia</a>
+                <a href="/analyze_sample/2" class="btn btn-secondary" style="border-left: 4px solid #ff0000;">Patient 3: Critical Condition</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

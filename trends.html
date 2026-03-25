@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Health Trends</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container" style="max-width: 1000px;">
+        <h2>Historical Health Trends</h2>
+        
+        {% if img_data %}
+            <div class="img-container">
+                <img src="data:image/png;base64,{{ img_data }}" alt="Health Trends Graph">
+            </div>
+        {% else %}
+            <div class="status-card" style="background: rgba(255,255,255,0.05); border: 1px dashed var(--border);">
+                No historical data available yet. Please add data first.
+            </div>
+        {% endif %}
+        
+        <div style="margin-top: 30px; text-align: center;">
+            <a href="/" class="btn btn-secondary">Return Home</a>
+        </div>
+    </div>
+</body>
+</html>
